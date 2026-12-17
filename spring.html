@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayman’s PhyLab · Spring Lab · A-level Physics</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:24px;background:#f2f5f7;color:#152d41;font:16px/1.5 system-ui}header,nav,.row,label{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{font-weight:750}small,aside{color:#526678}h1{font-size:clamp(32px,5vw,50px);letter-spacing:-2px;margin:22px 0 10px}h2{font-size:19px;margin:0 0 12px}nav{justify-content:start;margin-bottom:18px}button,select,input[type=number]{border:1px solid #ccd7df;background:white;color:inherit;border-radius:10px;padding:10px 14px;font:600 14px system-ui;cursor:pointer}button:hover{border-color:#008478}button.active,.go{background:#006e65;color:white;border-color:transparent}main{display:grid;grid-template-columns:40% 1fr;gap:16px}section,details{background:white;padding:20px;border-radius:18px;border:1px solid #dbe3e8;margin-bottom:16px}.rig{background:#102b40;color:white;text-align:center;padding:12px}.rig svg{height:355px;max-width:100%;touch-action:none}.rig small{color:#b5d1df}svg{display:block;margin:auto}input[type=range]{width:100%;accent-color:#008578;margin:12px 0 18px}b,output,a{color:#006f65}output{font-weight:700}#stats{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;gap:6px}#stats div{background:#eaf6f3;padding:10px;border-radius:10px}strong{display:block;font-size:clamp(16px,2vw,23px);font-variant-numeric:tabular-nums}#graph{width:100%}summary{cursor:pointer;font-weight:700}table{width:100%;text-align:right;font-size:14px}td,th{padding:6px;border-bottom:1px solid #dae4ea}p{margin:12px 0}input[type=number]{width:110px}#answers button{margin:5px}button:disabled{opacity:.5}footer{font-size:14px} @media(max-width:760px){main{display:block}body{padding:12px}section{padding:12px}.rig svg{height:285px}button{padding:9px}#stats div{padding:6px}small{font-size:12px}}
+</style>
+<header><span>Ayman’s PhyLab　/　Springs</span><small>AQA · A-LEVEL PHYSICS　7408</small></header>
+<h1>Explore a spring</h1>
+<nav><button onclick="mode(0)">01　Hooke’s law</button><button onclick="mode(1)">02　Oscillations</button><button onclick="mode(2)">03　Practical 7 · Spring</button></nav>
+<main><div>
+<section class="rig"><small id="hint"></small>
+<svg id="rig" viewBox="0 0 340 380" aria-label="Vertical spring with millimetre extension scale">
+<defs><linearGradient id="gold"><stop stop-color="#f0a13a"/><stop offset=".45" stop-color="#ffdf8b"/><stop offset="1" stop-color="#ed9f37"/></linearGradient></defs>
+<rect x="67" y="12" width="166" height="10" rx="4" fill="#a6bdcc"/>
+<g id="ticks"></g><path d="M16 130H258" stroke="#91aabc" stroke-dasharray="4 5"/><text x="12" y="122" fill="#abc5d6" font-size="13">Unloaded</text>
+<g id="eq"></g><path id="coil" stroke="#69edd3" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<g id="bob" style="cursor:grab"><path d="M150 0H258" stroke="#ffc762" stroke-width="2"/><rect x="104" width="92" height="44" rx="9" fill="url(#gold)"/><text id="weight" x="150" y="28" text-anchor="middle" font-weight="700"></text></g></svg>
+<div class="row" id="transport"><button id="play" class="go"></button><span id="clock"></span><button onclick="restart()">↺ Reset time</button></div></section>
+<section><div class="row"><h2>Set up</h2><button onclick="defaults()">Reset settings</button></div>
+<div id="controls"></div><div id="motion"><label>Playback speed<select id="speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></label></div></section>
+</div><div>
+<section><div class="row"><h2 id="title"></h2><select id="trace" aria-label="Plot"><option>Displacement</option><option>Velocity</option><option>Acceleration</option><option>Energy</option></select></div>
+<div id="stats"></div><svg id="graph" viewBox="0 0 540 300" role="img"></svg>
+<div style="background:#eaf6f3;padding:14px;border-radius:12px;margin:10px 0"><b>What’s happening?</b><div id="springNow"></div></div><b id="formula"></b><p id="explain"></p><aside id="challenge"></aside></section>
+<section id="book"><h2>Lab notebook</h2><p id="method"></p>
+<div id="manual"><label>Measured time for 10 cycles (s)<input id="reading" type="number" min="0" step=".01" placeholder="Optional"></label><small>Leave blank for the model time rounded to 0.01 s.</small></div>
+<p class="row"><button class="go" id="record">+ Record reading</button><button id="undo">Undo last</button><button id="csv">↓ CSV</button></p>
+<div style="overflow:auto"><table id="data"></table></div><p id="fit" aria-live="polite"></p></section>
+</div></main>
+<section><h2>Check your understanding</h2><div id="question"></div><div id="answers"></div><p id="feedback" aria-live="polite"></p><button id="next">Next question →</button></section>
+<details><summary>From Hooke’s law to simple harmonic motion</summary>
+<p>Take downwards as positive. At rest, kΔL = mg. Move the mass a further x down and the upward spring force becomes k(ΔL + x). The resultant is mg − k(ΔL + x) = −kx. Dividing by mass gives a = −(k/m)x. Acceleration is proportional to displacement and points towards equilibrium, the defining condition for SHM.</p>
+<p>Comparing with a = −ω²x gives ω = √(k/m) = 2πf. Released from rest at x = A, the mass follows x = A cos(ωt), v = −Aω sin(ωt). At the centre speed peaks at Aω. At either end speed is zero and acceleration magnitude peaks at Aω².</p>
+<p>The spring alone stores ½k(ΔL + x)². Including gravity cancels the linear term, so the combined potential energy relative to equilibrium is ½kx². Kinetic energy is ½mv². Their sum stays at ½kA² for ideal SHM.</p></details>
+<details><summary>Real springs, elastic limits and damping</summary><p>The limit of proportionality marks where a straight force–extension graph ends. A spring may still return to its original length beyond that point. Beyond the elastic limit, unloading leaves permanent extension. Work done is the area under the loading curve. The triangle formula requires linear behaviour through the origin.</p>
+<p>This model assumes a massless linear spring, constant gravity and no drag. In a real system damping transfers energy to the surroundings. Light damping produces shrinking oscillations. Critical damping gives the fastest return without overshoot. A periodic drive near the natural frequency can produce resonance. Stronger damping lowers and broadens the displacement peak.</p></details>
+<details><summary>Practical technique and uncertainty</summary><p>Secure the stand, keep feet clear and stay within the spring’s rated load. Include the hanger in m. Read a pointer against a vertical ruler at eye level to avoid parallax. Subtract the unloaded reading. For two readings each uncertain by ±0.5 mm, a worst-case extension uncertainty is ±1 mm.</p><p>For timing, use a fixed mark at equilibrium and count crossings in the same direction. Start at zero. Repeat three times per mass and use the mean. Half the range estimates repeat scatter. If ten cycles take 8.40 ± 0.20 s, T = 0.840 ± 0.020 s. The percentage uncertainty doubles from about 2.4% to 4.8% when squaring T.</p><p>Plot means with error bars. Compare the best gradient with the steepest or shallowest plausible line through the uncertainty bars. Since k is inversely proportional to the T² gradient, their approximate percentage uncertainties match. A non-zero intercept may reflect the effective mass of a real spring or omitted hanger mass.</p></details>
+<footer>Independent revision resource · <a href="https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/specification/subject-content/mechanics-and-materials">AQA §3.4</a> · <a href="https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/specification/subject-content/further-mechanics-and-thermal-physics-a-level-only">AQA §3.6</a> · <a href="https://filestore.aqa.org.uk/resources/physics/AQA-7407-7408-PHBK.PDF#page=94">Practical handbook</a></footer>
+<script>
+const $=id=>document.getElementById(id), pi=Math.PI, C=4*pi*pi, f=(n,d=3)=>n.toFixed(d)
+let page=0,t=0,run=false,m,k,A,L,w,T,rows=[[],[],[]],drag=false
+const settings=[['Mass','g',100,500,10,250],['Spring constant','N/m',20,50,1,30],['Amplitude','mm',5,50,1,15]]
+settings.forEach(([name,u,min,max,step,value],i)=>{
+$('controls').insertAdjacentHTML('beforeend','<div id="box'+i+'"><label for="s'+i+'">'+name+'<output id="o'+i+'"></output></label><input type="range" id="s'+i+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></div>')
+$('s'+i).oninput=restart
+})
+function defaults(){settings.forEach((s,i)=>$('s'+i).value=s[5]);$('speed').value=1;restart()}
+function mode(i){
+page=i;document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j))
+for(let id of ['motion','transport','box2'])$(id).hidden=!i
+$('transport').style.display=i?'flex':'none'
+$('trace').hidden=i!==1;$('book').hidden=i===1;$('manual').hidden=i!==2
+$('title').textContent=['Force and extension','Motion over two periods','Period squared against mass'][i]
+$('hint').textContent=i?'Drag the mass down and release · scale in mm':'Change the mass below · extension in mm'
+$('method').textContent=i?'Keep k fixed. Vary total mass and record at least five values. Time ten cycles at 1× or enter your own measurements. The fit uses every repeat at the current k.':'Change the load and record each equilibrium position. The fit uses only readings at the current spring constant.'
+run=i===1;restart()
+}
+function restart(){
+t=0;m=$('s0').value/1000;k=+$('s1').value;L=m*9.81/k;w=Math.sqrt(k/m);T=2*pi/w
+$('s2').max=Math.min(50,Math.floor(1000*L));A=$('s2').value/1000
+settings.forEach((s,i)=>$('o'+i).textContent=$('s'+i).value+' '+s[1])
+$('reading').value='';$('weight').textContent=Math.round(m*1000)+' g'
+$('eq').innerHTML=page?'<path d="M14 '+(130+650*L)+'h244" stroke="#6df7dd" stroke-dasharray="6 4"/><text x="12" y="'+(146+650*L)+'" fill="#6df7dd" font-size="12">Equilibrium</text>':''
+render();frame()
+}
+function line(x,y,X,Y,color,width=1){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'"/>'}
+function txt(x,y,value,anchor='middle',color='#486175'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-size="14">'+value+'</text>'}
+for(let i=0;i<=30;i++)$('ticks').innerHTML+=line(260,130+i*6.5,i%5?267:276,130+i*6.5,'#bad2df')+(i%5?'':txt(283,135+i*6.5,i*10,'start','#bad2df'))
+function frame(){
+let x=page?A*Math.cos(w*t):0,y=130+650*(L+x),d='M150 22 L150 32'
+for(let i=0;i<30;i++)d+=' L'+(i%2?173:127)+' '+(32+(y-42)*(i+.5)/30)
+$('coil').setAttribute('d',d+' L150 '+(y-10)+' V'+y);$('bob').setAttribute('transform','translate(0 '+y+')')
+$('springNow').textContent=page?'The mass is '+f(Math.abs(x)*1000,1)+' mm '+(Math.abs(x)<0.00005?'from equilibrium':x>0?'below equilibrium':'above equilibrium')+'. '+(Math.abs(x)<0.00005?'The forces nearly balance and speed is near its maximum.':'The net force of '+f(k*Math.abs(x),3)+' N points '+(x>0?'up':'down')+' towards equilibrium.'):'Weight and spring force balance at '+f(m*9.81,2)+' N. The spring extends by '+f(1000*L,1)+' mm and stores '+f(k*L*L/2)+' J.'
+$('clock').textContent=f(t,2)+' s · '+Math.floor(t/T+1e-8)+' cycles'
+$('play').textContent=run?'Pause':'▶ Play'
+if(page===1)$('cursor').setAttribute('transform','translate('+(68+450*(t%(2*T))/(2*T))+',0)')
+}
+$('play').onclick=()=>{run=!run;frame()}
+let last=performance.now()
+function animate(now){if(run){t+=(now-last)/1000*$('speed').value;frame()}last=now;requestAnimationFrame(animate)}
+document.onvisibilitychange=()=>{run=false;frame()}
+$('bob').onpointerdown=e=>{if(page){drag=true;run=false;$('rig').setPointerCapture(e.pointerId)}}
+$('rig').onpointermove=e=>{if(drag){let y=new DOMPoint(e.clientX,e.clientY).matrixTransform($('rig').getScreenCTM().inverse()).y;$('s2').value=Math.round((y-130)/.65-L*1000);restart()}}
+$('rig').onlostpointercapture=()=>{if(drag){drag=false;run=true}}
+$('trace').onchange=render
+const heads=[['k (N/m)','m (kg)','ΔL (m)','F (N)'],[],['k (N/m)','m (kg)','10T (s)','T (s)','T² (s²)','Source']]
+function fit(points){
+let n=points.length,mean=i=>points.reduce((s,p)=>s+p[i],0)/n,u=mean(0),v=mean(1),den=points.reduce((s,[x])=>s+(x-u)**2,0)
+if(!(den>1e-15))return
+let slope=points.reduce((s,[x,y])=>s+(x-u)*(y-v),0)/den
+return [slope,v-slope*u]
+}
+function render(){
+let sh=page===1,rp=page===2,j=$('trace').selectedIndex,E=.5*k*A*A,energy=sh&&j===3
+let points=rows[page].filter(r=>r[0]===k).map(r=>rp?[r[1],r[4]]:[r[2],r[3]]),best=fit(points)
+let metrics=sh?[['Period',f(T)+' s'],['Frequency',f(1/T,2)+' Hz'],['Max speed',f(A*w)+' m/s']]:rp?[['Mass',f(m,2)+' kg'],['Amplitude',A*1000+' mm'],['10 cycles',f(T*10,2)+' s']]:[['Weight',f(m*9.81,2)+' N'],['Extension',f(L*1000,1)+' mm'],['Stored',f(k*L*L/2)+' J']]
+$('stats').innerHTML=metrics.map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join('')
+let xmax=sh?2*T:rp?.55:.26,ymax=sh?[A*1000,A*w,A*w*w,E*1000][j]:rp?Math.max(1.1,...points.map(p=>p[1]*1.1)):5.2,ymin=sh&&!energy?-ymax:0
+let X=x=>68+450*x/xmax,Y=y=>250-210*(y-ymin)/(ymax-ymin)
+let yl=sh?['Displacement (mm)','Velocity (m/s)','Acceleration (m/s²)','Energy (mJ)'][j]:rp?'Period² (s²)':'Force (N)',xl=sh?'Time (s)':rp?'Mass (kg)':'Extension (m)'
+let g=txt(68,20,yl,'start')+txt(293,297,xl)
+for(let i=0;i<=4;i++){
+let x=xmax*i/4,y=ymin+(ymax-ymin)*i/4
+g+=line(X(x),40,X(x),250,'#dbe6eb')+line(68,Y(y),518,Y(y),i===0||Math.abs(y)<1e-9?'#8196a5':'#dbe6eb')+txt(X(x),271,f(x,sh?2:3))+txt(60,Y(y)+5,+y.toPrecision(3),'end')
+}
+g+='<defs><clipPath id="clip"><rect x="65" y="34" width="458" height="222"/></clipPath></defs><g clip-path="url(#clip)">'
+if(sh){
+for(let h=0;h<=(energy?1:0);h++){
+let d=''
+for(let i=0;i<=240;i++){
+let u=2*T*i/240,c=Math.cos(w*u),s=Math.sin(w*u),y=[1000*A*c,-A*w*s,-A*w*w*c,E*1000*(h?s*s:c*c)][j]
+d+=(i?' L':'M')+X(u)+' '+Y(y)
+}
+g+='<path d="'+d+'" fill="none" stroke="'+(h?'#bd5700':'#008579')+'" stroke-width="3"/>'
+}
+g+='<g id="cursor">'+line(0,35,0,250,'#162c48',2)+'</g>'
+}else{
+if(!rp)g+='<polygon points="68,250 '+X(L)+',250 '+X(L)+','+Y(k*L)+'" fill="#a4ebd9"/>'+line(68,250,X(xmax),Y(k*xmax),'#008579',3)+'<circle cx="'+X(L)+'" cy="'+Y(k*L)+'" r="7" fill="#008579"/>'
+if(rp&&best)g+=line(68,Y(best[1]),518,Y(best[0]*xmax+best[1]),'#008579',3)
+for(let [x,y] of points)g+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" fill="#ce6300"/>'
+}
+$('graph').innerHTML=g+'</g>'; $('graph').setAttribute('aria-label',yl+' against '+xl)
+$('formula').textContent=sh?['x = A cos(ωt)','v = −Aω sin(ωt)','a = −ω²x','Teal · potential　 Orange · kinetic'][j]:rp?'T² = (4π²/k)m':'F = kΔL　 ·　 E = ½kΔL²'
+$('explain').textContent=sh?'Down is positive. The vertical marker repeats every two periods. '+(energy?'Combined potential and kinetic energy total '+f(E*1000,2)+' mJ.':'Displacement is measured from equilibrium. Angular frequency ω = '+f(w,2)+' rad/s.'):rp?'The gradient has units s²/kg. Divide 4π² by the gradient to estimate k.':'The slope is stiffness. The shaded triangle gives the work done stretching the spring slowly. At rest, the upward force balances mg.'
+$('challenge').textContent=sh?'Try doubling amplitude. What happens to the period and peak speed?':rp?'Use the same spring and amplitude throughout a series. Orange dots show recorded readings.':'Predict the effect of doubling the mass on the shaded area, then test it.'
+$('data').innerHTML='<tr>'+heads[page].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows[page].map(r=>'<tr>'+r.map(v=>'<td>'+(typeof v==='number'?+v.toPrecision(5):v)+'</td>').join('')+'</tr>').join('')
+$('fit').textContent=best?'Gradient '+f(best[0],4)+(rp?' s²/kg':' N/m')+' · intercept '+f(best[1],4)+(rp?' s²':' N')+(best[0]>0?' · estimated k = '+f(rp?C/best[0]:best[0],2)+' N/m':' · Check your measurements'):'Record two different masses at this k to fit a line.'
+$('undo').disabled=$('csv').disabled=!rows[page].length
+}
+$('record').onclick=()=>{
+let input=$('reading'),v=Number(input.value||f(10*T,2))
+if(page===2&&(!input.checkValidity()||v<=0||v>1e4)){alert('Enter a positive time up to 10000 s to two decimal places.');return}
+rows[page].push(page?[k,m,v,v/10,(v/10)**2,input.value?'Entered':'Model']:[k,m,L,m*9.81]);input.value='';render()
+}
+$('undo').onclick=()=>{rows[page].pop();render()}
+$('csv').onclick=()=>{
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[heads[page],...rows[page]].map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download=page?'periods.csv':'extensions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+const quiz=[
+['A 3 N force extends a spring by 60 mm. Find k.',['0.05 N/m','50 N/m','180 N/m'],1,'Convert 60 mm to 0.060 m. Divide 3 N by 0.060 m.'],
+['How much energy is stored at that extension?',['0.090 J','0.180 J','90 J'],0,'The area is ½ × 3 × 0.060 = 0.090 J.'],
+['Mass quadruples at fixed k. What happens to T?',['Unchanged','Quadruples','Doubles'],2,'T scales with the square root of mass.'],
+['Where is acceleration zero during ideal SHM?',['At equilibrium','At both extremes','Only at the top'],0,'At x = 0 the spring force balances weight and speed is greatest.'],
+['Amplitude doubles at fixed m and k. What happens to total oscillation energy?',['Doubles','Quadruples','Unchanged'],1,'Energy is proportional to amplitude squared.'],
+['The T² against m gradient is 1.58 s²/kg. Estimate k.',['6.3 N/m','1.58 N/m','25 N/m'],2,'4π² divided by 1.58 gives about 25 N/m.'],
+['The same system moves to weaker gravity. What changes?',['Shorter period','Smaller static extension','Larger stiffness'],1,'Static extension is mg/k. The ideal period depends only on m and k.'],
+['A spring returns to its original length after nonlinear loading. What does this demonstrate?',['Elastic behaviour','Plastic deformation','Constant stiffness'],0,'Elastic recovery can occur beyond the limit of proportionality.']]
+let q=0
+function ask(){
+let [question,choices,key,why]=quiz[q];$('question').textContent=(q+1)+' / '+quiz.length+'　'+question;$('answers').replaceChildren();$('feedback').textContent=''
+choices.forEach((choice,i)=>{let b=document.createElement('button');b.textContent=choice;b.onclick=()=>{$('feedback').innerHTML='<b>'+(i===key?'1 / 1 · Correct':'0 / 1 · Try again')+'</b><br><strong>'+choices[key]+'</strong><br>'+why};$('answers').append(b)})
+}
+$('next').onclick=()=>{q=(q+1)%quiz.length;ask()}
+ask();mode(0);requestAnimationFrame(animate)
+</script></html>

@@ -1,0 +1,50 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ayman’s PhyLab · AQA 7408</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f4f5f0;--paper:white;--ink:#172f34;--muted:#51656a;--edge:#d7dfda;--sea:#006b61;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui;margin:auto;max-width:1250px;padding:24px}body.dark{--bg:#102128;--paper:#19333c;--ink:#ecf7f2;--muted:#afc5c4;--edge:#375059;--sea:#78e2c7;color-scheme:dark}
+header,.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}nav{justify-content:start;margin:14px 0}header{margin-bottom:20px}button,select,input,a.btn{font:inherit;color:inherit;border-radius:10px;padding:9px 13px;background:var(--paper);border:1px solid var(--edge);max-width:100%}button,select,a{cursor:pointer}button:hover,a.btn:hover{border-color:var(--sea)}.on,.go{background:#006b61;color:white;border-color:transparent}a{color:var(--sea)}.btn{text-decoration:none}b,output{color:var(--sea);font-weight:700}small,aside{color:var(--muted)}.hero{background:#102e39;color:white;padding:clamp(20px,4vw,52px);position:relative;overflow:hidden;border-radius:22px}.hero svg{position:absolute;width:41%;right:0;top:0;height:100%}.hero a{color:#8deace}.hero p{max-width:55%}h1{font-size:clamp(30px,4.2vw,58px);line-height:1.1;letter-spacing:-.045em;margin:12px 0}h2{font-size:22px;margin:8px 0}h3{margin:4px 0} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}.tile,section,details{background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:18px}.tile{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:.18s}.tile:hover{transform:translateY(-3px);border-color:var(--sea)}.tile svg{height:75px;width:100%;margin:12px 0;border-radius:10px}.tile aside{margin-top:auto;font-size:14px}section,details{margin:14px 0}.lab{display:grid;grid-template-columns:1.8fr 1fr;gap:16px}.lab section{min-width:0}input[type=range]{width:100%;padding:0;accent-color:#00a78c;margin:12px 0 20px}#plot,#scene{width:100%;display:block}#scene{background:#102e39;border-radius:12px}strong{font-size:26px;font-variant-numeric:tabular-nums}summary{cursor:pointer;font-weight:700}table{font-size:14px;border-collapse:collapse;width:100%}td,th{text-align:right;border-bottom:1px solid var(--edge);padding:6px}footer{margin:40px 0;font-size:14px}#search{flex:1;min-width:180px}.scroll{overflow:auto;max-height:300px}input[type=number]{width:125px} @media(max-width:750px){body{padding:12px}.lab{display:block}.hero svg{display:none}.hero p{max-width:none}.grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}.tile{padding:12px}.tile h3{font-size:16px}section{padding:12px}}
+#meter{height:4px;border-radius:8px;background:var(--edge);margin:-4px 0 20px;overflow:hidden}#bar{background:#12ad96;height:100%;transition:width .3s}
+#resume{font-weight:650}#resume:not([hidden]){margin-right:15px}#plot{touch-action:pan-y;user-select:none;cursor:crosshair}
+#domain:not(:empty){border-left:3px solid #d78226;padding:6px 12px;margin:10px 0}
+input.exact{width:98px;font-weight:650;color:var(--sea);font-size:15px;padding:4px 6px;text-align:right;font-variant-numeric:tabular-nums}
+#pin[aria-pressed=true],#star[aria-pressed=true]{border-color:#d78226;background:#f6ae311a}
+.tile{box-shadow:0 2px 4px #143c3910}.tile:hover{box-shadow:0 10px 20px #143c3912}
+#result{letter-spacing:-.03em}.dark .tile svg{filter:brightness(.85)}
+#legend{max-width:65%}#analysisPlot svg{margin:auto}#scene{margin:14px 0}summary{padding:3px}
+:focus-visible{outline:3px solid #df9135;outline-offset:3px}
+@media(max-width:600px){.lab section{padding:12px}#legend{max-width:100%}#plot text{font-size:17px}#lab nav{gap:7px}#lab button,#lab select{font-size:14px;padding:8px}.hero p{font-size:15px}.tile h3{overflow-wrap:anywhere}header{gap:4px}header small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.insight,.marks,.math,.given span{background:var(--bg);border-radius:12px}
+.insight{padding:15px 16px;border-left:4px solid #11ae91;margin:6px 0 14px}
+.insight p{margin:6px 0 10px;line-height:1.55}.insight small{font-variant-numeric:tabular-nums}
+.modelNote{padding:12px 14px;font-size:15px}.modelNote h3{margin-top:12px}
+.given{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.given span{padding:6px 12px;font-size:14px}
+#question h3{margin-top:10px}#worked{line-height:1.6}.steps>div{padding:16px 0;border-bottom:1px solid var(--edge)}
+.steps p{margin:6px 0 0}.math{margin-top:10px;padding:14px 18px;font:1.15rem/1.75 Cambria,Georgia,serif;overflow-wrap:anywhere}
+.resultLine{color:var(--sea);padding-bottom:6px}
+.marks{padding:16px 18px;margin-top:16px}.marks p{margin:8px 0}.marks b{display:inline-block;margin-right:8px}
+@media(min-width:850px){#worked{display:grid;grid-template-columns:1.6fr 1fr;align-items:start;gap:28px}.steps>div:last-child{border-bottom:none}}
+@media(max-width:600px){#solution{padding:12px}.marks{padding:12px}.math{font-size:1.05rem}}
+
+#predict{border-left:4px solid var(--sea);padding:13px 18px}
+#predict summary{color:var(--sea)}
+#predict button:disabled{opacity:.65;cursor:default}
+#reviewNote{font-size:14px}
+#lab details summary{min-height:30px}
+#lab input[type=range]{min-height:25px;margin:6px 0 12px}
+#lab button,#home button{min-height:40px}
+#lab input[type=number]{min-height:34px}
+#lab .lab{align-items:start}
+#analysisPlot{margin-top:12px}
+#analysisPlot svg{overflow:visible}
+#repeatReport th{font-size:13px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:20px;background:var(--paper);padding:14px;z-index:2}
+@media(max-width:620px){header{gap:12px}#predict{padding:11px}#plot{touch-action:pan-y}#home nav>*{min-height:38px}#search{flex-basis:100%}}
+</style>
+<header><a href="#" style="color:inherit;text-decoration:none;font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px"><svg viewBox="0 0 42 42" width="37" height="37" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#103b42"/><path d="M5 22Q11 22 15 12T25 22T37 20" fill="none" stroke="#60e8c2" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="22" r="4.4" fill="#ffbd63"/></svg><span>Ayman’s <b>PhyLab</b></span></a><div class=row><small id=progress></small><button id=theme>◐ Theme</button></div></header>
+<div id=meter><div id=bar></div></div><main id=home><div class=hero><span>AQA 7408　 /　 INTERACTIVE LIBRARY</span><h1>Physics in motion</h1><p>Make a prediction, change one variable and see what happens. Explore 102 activities across the core course and all five options.</p><a href="spring.html">Open the original Spring Lab ↗</a><svg viewBox="0 0 440 240" id=art></svg></div>
+<nav><input type=search id=search placeholder="Search by topic, equation or number" aria-label="Search"><select id=course aria-label=Course><option>All levels</option><option>AS content</option><option>All core topics</option><option>Options</option><option>Required practicals</option><option>Unfinished</option><option>Saved</option><option>Review due</option></select><select id=subject aria-label=Topic><option>All topics</option></select></nav>
+<nav><button id=due class=go hidden></button><a id=resume hidden></a><b>Try first</b><a class=btn href="#29">Projectile motion</a><a class=btn href="#20">Double slit</a><a class=btn href="#70">RC circuits</a><a class=btn href="#79">Random decay</a></nav><div class=row><h2 id=count></h2><button id=clear>Clear filters</button></div><div id=cards class=grid></div></main>
+<main id=lab hidden></main>
+<footer><details><summary>How to study with PhyLab</summary><p>Choose an activity and try a prediction before changing the controls. Explain the outcome aloud, then check the model. Read one worked example, close it and try a new question.</p><p>Missed questions and predictions appear in Review due. A correct independent attempt schedules another check after 1, 3, 7 and then 14 days. These are suggested intervals. Review is tracked by activity, separately from completion. Your review list stays in this browser when local storage is available.</p><p>For practical work, keep other controls fixed. Record repeat observations, check scatter against instrument resolution and use the practical graph to test your relationship.</p></details>Independent study aid · <a href="https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/specification/subject-content">AQA specification</a> · <a href="https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/specification/practical-assessment">Practical assessment</a> · <a href="https://filestore.aqa.org.uk/resources/physics/AQA-7407-7408-PHBK.PDF">Handbook</a><p>Model readings are simulated. Practical activities support revision and cannot replace assessed laboratory work. Questions are original. Your settings and readings stay here until reload. Export your notebook before leaving.</p></footer>
+<script src=models.js></script><script src=app.js></script></html>
