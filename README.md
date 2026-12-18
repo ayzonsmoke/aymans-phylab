@@ -1,5 +1,7 @@
 # Ayman’s PhyLab
 
+**[Open Ayman’s PhyLab](https://ayzonsmoke.github.io/aymans-phylab/)**
+
 Open index.html in a modern browser. Keep models.js, app.js and spring.html beside it. No build, account or network is required for calculations. The standalone edition is generated with node bundle.cjs. To deploy the modular edition, place the four web files in the GitHub Pages publishing folder. The previous Spring Lab remains available at spring.html.
 
 ## Try these investigations
