@@ -1,8 +1,14 @@
 # Ayman’s PhyLab
 
+[![Open Ayman’s PhyLab — interactive AQA A-level physics](assets/phylab-banner.webp)](https://ayzonsmoke.github.io/aymans-phylab/)
+
 **[Open Ayman’s PhyLab](https://ayzonsmoke.github.io/aymans-phylab/)**
 
-Open index.html in a modern browser. Keep models.js, app.js and spring.html beside it. No build, account or network is required for calculations. The standalone edition is generated with node bundle.cjs. To deploy the modular edition, place the four web files in the GitHub Pages publishing folder. The previous Spring Lab remains available at spring.html.
+Explore 102 interactive A-level physics activities, from pendulum motion to particle physics. Make predictions, test them on live graphs and check your reasoning with worked examples.
+
+## Run locally
+
+Open index.html in a modern browser. Keep models.js, app.js, spring.html and the assets folder beside it. No build, account or network is required for calculations. The standalone edition is generated with node bundle.cjs. To deploy the modular edition, place the four web files and assets folder in the GitHub Pages publishing folder. The previous Spring Lab remains available at spring.html.
 
 ## Try these investigations
 

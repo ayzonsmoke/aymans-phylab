@@ -6,7 +6,6 @@ $('theme').onclick=()=>{document.body.classList.toggle('dark');try{localStorage.
 function progress(){$('bar').style.width=(100*done.length/labs.length)+'%' ;$('progress').textContent=done.length+' / '+labs.length+' completed'}
 function path(d,color='#39cfb0',w=3){return '<path fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" d="'+d+'"/>'}
 const dot=(x,y,r=6,c='#ffbe62')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',line=(x,y,u,v,c,w)=>path('M'+x+' '+y+'L'+u+' '+v,c,w),label=(x,y,s,anchor='middle',color='currentColor')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="15" fill="'+color+'">'+s+'</text>'
-for(let j=0;j<17;j++)$('art').innerHTML+=path(Array.from({length:160},(_,i)=>(i?'L':'M')+i*3+' '+(120+(92-j*3)*sin(i/22+j/8))).join(''),j===16?'#ffbe62':'hsl('+(163+j*2)+' 64% '+(35+j*2)+'%)',1.6)
 topics.forEach(t=>$('subject').add(new Option(t)))
 function compute(l,v,i){
 let {lo,hi,step}=l.inputs[i],n=min(240,round((hi-lo)/step)),points=[],low=Infinity,high=-Infinity
