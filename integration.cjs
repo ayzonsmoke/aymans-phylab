@@ -93,6 +93,13 @@ go(38);assert.equal(all('a').find(a=>a.textContent.includes('draggable')).href,'
 w.close()
 w=load(fs.readFileSync('spring.html','utf8'))
 for(let i=0;i<3;i++){w.mode(i);w.defaults();if(i!==1){click('record');click('undo')}else for(let j=0;j<4;j++){q('trace').selectedIndex=j;ev('trace','change');assert(!/NaN/.test(q('graph').innerHTML))}}
+w.mode(2)
+for(const [mass,amp] of [[250,10],[300,30]]){
+ q('s0').value=mass;q('s2').value=amp;w.restart();click('record')
+}
+assert.equal(w.eval('heads[2][6]'),'Amplitude (mm)')
+assert.equal(w.eval('rows[2].map(r=>r[6]).join()'),'10,30')
+assert.match(q('fit').textContent,/different amplitudes/)
 assert.deepEqual(errors,[]);w.close()
 console.log('All 102 DOM workflows, filters, embedded link and Spring modes passed.')
 

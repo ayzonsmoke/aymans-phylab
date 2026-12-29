@@ -83,7 +83,7 @@ $('bob').onpointerdown=e=>{if(page){drag=true;run=false;$('rig').setPointerCaptu
 $('rig').onpointermove=e=>{if(drag){let y=new DOMPoint(e.clientX,e.clientY).matrixTransform($('rig').getScreenCTM().inverse()).y;$('s2').value=Math.round((y-130)/.65-L*1000);restart()}}
 $('rig').onlostpointercapture=()=>{if(drag){drag=false;run=true}}
 $('trace').onchange=render
-const heads=[['k (N/m)','m (kg)','ΔL (m)','F (N)'],[],['k (N/m)','m (kg)','10T (s)','T (s)','T² (s²)','Source']]
+const heads=[['k (N/m)','m (kg)','ΔL (m)','F (N)'],[],['k (N/m)','m (kg)','10T (s)','T (s)','T² (s²)','Source','Amplitude (mm)']]
 function fit(points){
 let n=points.length,mean=i=>points.reduce((s,p)=>s+p[i],0)/n,u=mean(0),v=mean(1),den=points.reduce((s,[x])=>s+(x-u)**2,0)
 if(!(den>1e-15))return
@@ -125,12 +125,14 @@ $('explain').textContent=sh?'Down is positive. The vertical marker repeats every
 $('challenge').textContent=sh?'Try doubling amplitude. What happens to the period and peak speed?':rp?'Use the same spring and amplitude throughout a series. Orange dots show recorded readings.':'Predict the effect of doubling the mass on the shaded area, then test it.'
 $('data').innerHTML='<tr>'+heads[page].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows[page].map(r=>'<tr>'+r.map(v=>'<td>'+(typeof v==='number'?+v.toPrecision(5):v)+'</td>').join('')+'</tr>').join('')
 $('fit').textContent=best?'Gradient '+f(best[0],4)+(rp?' s²/kg':' N/m')+' · intercept '+f(best[1],4)+(rp?' s²':' N')+(best[0]>0?' · estimated k = '+f(rp?C/best[0]:best[0],2)+' N/m':' · Check your measurements'):'Record two different masses at this k to fit a line.'
+if(rp&&best&&new Set(rows[2].filter(r=>r[0]===k).map(r=>r[6])).size>1)
+ $('fit').textContent+=' · Caution: this fit combines different amplitudes.'
 $('undo').disabled=$('csv').disabled=!rows[page].length
 }
 $('record').onclick=()=>{
 let input=$('reading'),v=Number(input.value||f(10*T,2))
 if(page===2&&(!input.checkValidity()||v<=0||v>1e4)){alert('Enter a positive time up to 10000 s to two decimal places.');return}
-rows[page].push(page?[k,m,v,v/10,(v/10)**2,input.value?'Entered':'Model']:[k,m,L,m*9.81]);input.value='';render()
+rows[page].push(page?[k,m,v,v/10,(v/10)**2,input.value?'Entered':'Model',+$('s2').value]:[k,m,L,m*9.81]);input.value='';render()
 }
 $('undo').onclick=()=>{rows[page].pop();render()}
 $('csv').onclick=()=>{
