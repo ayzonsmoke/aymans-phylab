@@ -6,6 +6,16 @@ return w}
 let html=fs.readFileSync('../AymansPhyLab.html','utf8'),w=load(html),q=id=>w.document.getElementById(id),all=s=>[...w.document.querySelectorAll(s)],click=id=>q(id).click(),ev=(id,t)=>q(id).dispatchEvent(new w.Event(t)),go=n=>{w.history.replaceState({},'','/#'+n);w.route()}
 assert.deepEqual(errors,[])
 assert.equal(all('.tile').length,102)
+for(const [id,initial,other] of [[39,'Series','Parallel'],[45,'Parallel','Series']]){
+ go(id)
+ const start=q('i2').value
+ for(const value of [1-start,+start,1-start]){
+  q('i2').value=value;ev('i2','input')
+  assert.equal(q('equation').textContent.split(' ')[0],value===+start?initial:other)
+ }
+ click('reset')
+ assert.equal(q('equation').textContent.split(' ')[0],initial)
+}
 for(let i=1;i<=102;i++){
 go(i);let l=w.eval('current')
 for(let h=0;h<5;h++){
